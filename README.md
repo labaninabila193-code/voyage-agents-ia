@@ -1,100 +1,117 @@
-# ✈️ VoyageIA : un assistant de voyage avec plusieurs agents IA
+# ✈️ VoyageIA: A Travel Assistant Powered by Multiple AI Agents
 
-## 1. L'idée du projet
-Préparer un voyage demande de chercher la météo, les lieux à visiter, le budget, la distance, la valise...
-**VoyageIA** fait ce travail avec une équipe d'agents IA : on donne la destination, les dates et le budget, et l'application prépare un plan de voyage.
+## 1. The Project Idea
 
-## 2. Ce que j'ai fait
-- Créé **4 agents** : un superviseur et 3 spécialistes.
-- Écrit **13 tools** (des fonctions Python que les agents peuvent utiliser).
-- Réalisé le système de **deux façons** : avec **LangChain** et avec **LangGraph**.
-- Construit une **interface web** avec Gradio.
-- Dessiné les **schémas** des deux architectures.
+Planning a trip requires searching for weather information, places to visit, budget, distances, packing lists, and more.
 
-## 3. Les notions de base
-- **LLM** : le modèle de langage (ici un modèle gratuit hébergé par Groq).
-- **Tool** : une fonction Python que le modèle peut appeler pour calculer ou chercher une information.
-- **Agent** : un LLM qui choisit lui-même quel tool utiliser.
-- **Superviseur** : un agent dont les tools sont les autres agents.
+**VoyageIA** handles all this work using a team of AI agents. You simply provide the destination, dates, and budget, and the application prepares a travel plan.
 
-## 4. Les agents et leurs tools
+## 2. What I Built
 
-### 🧠 Superviseur
-Il reçoit la demande, la découpe, délègue aux spécialistes et rédige la réponse finale.
+- Created **4 agents**: one supervisor and 3 specialists.
+- Developed **13 tools** (Python functions that agents can use).
+- Implemented the system in **two different ways**: using **LangChain** and **LangGraph**.
+- Built a **web interface** using Gradio.
+- Designed the **architecture diagrams** for both implementations.
 
-### 🌍 Agent Explorateur (la destination)
-| Tool | Ce qu'il fait | Source |
+## 3. Basic Concepts
+
+- **LLM**: The language model (here, a free model hosted by Groq).
+- **Tool**: A Python function that the model can call to calculate or retrieve information.
+- **Agent**: An LLM that independently decides which tool to use.
+- **Supervisor**: An agent whose tools are the other agents.
+
+## 4. Agents and Their Tools
+
+### 🧠 Supervisor
+
+Receives the user's request, breaks it down, delegates tasks to the specialists, and writes the final response.
+
+### 🌍 Explorer Agent (The Destination)
+
+| Tool | What It Does | Source |
 |---|---|---|
-| `meteo` | prévisions jusqu'à 16 jours | Open-Meteo |
-| `infos_ville` | présentation de la ville | Wikipédia |
-| `lieux_a_visiter` | lieux connus autour du centre | Wikipédia |
-| `horaires_priere` | horaires de prière du jour | Aladhan |
-| `actualites` | nouvelles récentes | DuckDuckGo |
+| `meteo` | Weather forecasts up to 16 days | Open-Meteo |
+| `infos_ville` | Provides an overview of the city | Wikipedia |
+| `lieux_a_visiter` | Finds popular places around the city center | Wikipedia |
+| `horaires_priere` | Retrieves daily prayer times | Aladhan |
+| `actualites` | Retrieves recent news | DuckDuckGo |
 
-### 💰 Agent Budget (l'argent)
-| Tool | Ce qu'il fait |
+### 💰 Budget Agent (The Money)
+
+| Tool | What It Does |
 |---|---|
-| `taux_de_change` | convertit les monnaies au taux du jour |
-| `budget_voyage` | hôtel + repas + transport + 10 % d'imprévus |
-| `plan_epargne` | montant à épargner par mois |
-| `partager_depenses` | qui doit combien dans un groupe |
+| `taux_de_change` | Converts currencies using the current exchange rate |
+| `budget_voyage` | Estimates hotel + meals + transportation + 10% for unexpected expenses |
+| `plan_epargne` | Calculates how much to save each month |
+| `partager_depenses` | Calculates how much each person owes in a group |
 
-### 🧳 Agent Logistique (le côté pratique)
-| Tool | Ce qu'il fait |
+### 🧳 Logistics Agent (The Practical Side)
+
+| Tool | What It Does |
 |---|---|
-| `distance` | distance entre deux villes et durée de vol estimée |
-| `decalage_horaire` | différence d'heure entre deux villes |
-| `jours_feries` | jours fériés du pays (pas tous les pays) |
-| `liste_valise` | quoi emporter selon la météo |
+| `distance` | Calculates the distance between two cities and estimates flight duration |
+| `decalage_horaire` | Calculates the time difference between two cities |
+| `jours_feries` | Retrieves public holidays in the destination country (not all countries are supported) |
+| `liste_valise` | Suggests what to pack according to the weather |
 
-## 5. Comment ça marche
-Exemple : « Je veux visiter Istanbul 4 jours avec 1500 EUR, au départ d'Alger. »
-1. Le **Superviseur** lit la demande.
-2. Il interroge l'**Explorateur** (météo, lieux), le **Budget** (coût) et la **Logistique** (distance, valise).
-3. Chaque spécialiste appelle ses tools et renvoie ses résultats.
-4. Le Superviseur rassemble tout dans un plan clair.
+## 5. How It Works
 
-## 6. LangChain et LangGraph
+Example: "I want to visit Istanbul for 4 days with a budget of 1500 EUR, departing from Algiers."
 
-### Avec LangChain
-`create_agent` crée un agent en une ligne. C'est court et simple.
+1. The **Supervisor** reads the request.
+2. It contacts the **Explorer Agent** (weather, places), the **Budget Agent** (costs), and the **Logistics Agent** (distance, packing list).
+3. Each specialist calls its tools and returns the results.
+4. The Supervisor combines everything into a clear travel plan.
 
-![Schéma LangChain](images/graphe_langchain.png)
+## 6. LangChain and LangGraph
 
-### Avec LangGraph
-Je construis le graphe moi-même :
-- **State** : la liste des messages ;
-- **nœud agent** : le modèle réfléchit ;
-- **nœud tools** : les fonctions s'exécutent ;
-- **condition** : s'il faut un tool, on va vers `tools`, sinon on termine.
+### With LangChain
 
-![Schéma LangGraph](images/graphe_langgraph.png)
+`create_agent` creates an agent in just one line. It is short and simple.
 
-Les deux versions utilisent les mêmes tools. `create_agent` s'appuie lui-même sur LangGraph : LangChain est plus rapide à écrire, LangGraph donne plus de contrôle.
+![LangChain Diagram](images/graphe_langchain.png)
 
-## 7. L'interface
-- Un **formulaire** pour générer un plan de voyage.
-- Un **chat** avec l'agent de son choix.
-- Un bouton pour choisir **LangChain ou LangGraph**.
-- La liste des **tools utilisés** sous chaque réponse.
+### With LangGraph
+
+I build the graph myself:
+
+- **State**: The list of messages.
+- **Agent node**: The model thinks and decides what to do.
+- **Tools node**: The functions are executed.
+- **Condition**: If a tool is needed, the workflow goes to `tools`; otherwise, it ends.
+
+![LangGraph Diagram](images/graphe_langgraph.png)
+
+Both implementations use the same tools. `create_agent` itself relies on LangGraph: LangChain is faster to write, while LangGraph provides more control.
+
+## 7. The Interface
+
+- A **form** to generate a travel plan.
+- A **chat interface** to interact with an agent of your choice.
+- A button to choose between **LangChain or LangGraph**.
+- A list of the **tools used** under each response.
 
 ![Interface](images/interface.png)
 
-## 8. Lancer le projet (Google Colab)
-1. Ouvrir `voyage_agents.ipynb` dans [Google Colab](https://colab.research.google.com).
-2. Créer une clé gratuite sur https://console.groq.com/keys.
-3. Dans Colab : 🔑 *Secrets* → ajouter `GROQ_API_KEY` et activer l'accès.
-4. *Exécution* → *Tout exécuter*, puis ouvrir le lien Gradio affiché.
+## 8. Running the Project (Google Colab)
 
-## 9. Contenu du dépôt
-| Fichier | Rôle |
+1. Open `voyage_agents.ipynb` in [Google Colab](https://colab.research.google.com).
+2. Create a free API key at https://console.groq.com/keys.
+3. In Colab: 🔑 *Secrets* → Add `GROQ_API_KEY` and enable access.
+4. Click *Runtime* → *Run all*, then open the Gradio link displayed.
+
+## 9. Repository Contents
+
+| File | Purpose |
 |---|---|
-| `voyage_agents.ipynb` | tout le code |
-| `requirements.txt` | les bibliothèques |
-| `images/` | les schémas et la capture |
+| `voyage_agents.ipynb` | All the code |
+| `requirements.txt` | Required libraries |
+| `images/` | Architecture diagrams and interface screenshot |
 
-## 10. Limites et améliorations possibles
-- Les prix d'hôtel et de repas sont des **estimations** du modèle, pas des prix réels.
-- Les données en ligne dépendent de services externes.
-- La durée de vol est approximative (vol direct).
-- Idées pour la suite : vrais prix de vols et d'hôtels, mémoire des préférences, export du plan en PDF.
+## 10. Limitations and Possible Improvements
+
+- Hotel and meal prices are **estimates** generated by the model, not real prices.
+- Online data depends on external services.
+- Flight duration is approximate (direct flight).
+- Possible future improvements: real flight and hotel prices, memory of user preferences, and PDF export of the travel plan.
