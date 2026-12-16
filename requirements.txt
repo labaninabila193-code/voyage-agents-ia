@@ -1,0 +1,7 @@
+langchain
+langchain-groq
+langgraph
+gradio
+ddgs
+requests
+graphviz
